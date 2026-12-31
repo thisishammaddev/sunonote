@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check frontend and backend files
+        run: |
+          test -f public/index.html
+          test -f netlify/functions/api.js
+          node --check netlify/functions/api.js
+          grep -q "SunoNote" public/index.html
+      - name: Backend health logic smoke test
+        run: node -e "const {handler}=require('./netlify/functions/api.js'); handler({path:'/.netlify/functions/api/health',httpMethod:'GET'}).then(r=>{console.log(r.body); if(!r.body.includes('\"ok\":true')) process.exit(1)})"
