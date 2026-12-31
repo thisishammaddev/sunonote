@@ -37,10 +37,41 @@ label.file input { display: none; }
 .w.now { background: var(--hl); }
 .empty { color: var(--faint); font-size: 15px; }
 progress { width: 160px; height: 8px; vertical-align: middle; }
+
+.hero{padding:54px 0 28px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.04em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:18px;color:var(--muted);max-width:640px}
+.wave{display:flex;align-items:center;gap:4px;height:92px;margin:34px 0 10px}
+.wave i{flex:1;background:linear-gradient(180deg,var(--accent),#7cc7a5);border-radius:99px;animation:pulse 1.6s ease-in-out infinite;min-height:8px}
+@keyframes pulse{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.transcript-demo{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
+.transcript-demo span{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:20px}
+.card b{display:block;margin-bottom:6px}.card p{color:var(--muted);margin:0}
+.cta{display:inline-block;background:var(--text);color:var(--bg);padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:700}
+@media(prefers-reduced-motion:reduce){.wave i,.transcript-demo span{animation:none}}
 </style>
 </head>
 <body>
 <main>
+<section class="hero">
+<div class="eyebrow">SunoNote · TinyASR on-device</div>
+<h1>Speak Urdu.<br>Read it <em>instantly.</em></h1>
+<p class="lede">Voice notes become searchable text inside your browser. No audio upload, no API bill, no waiting for a server. Built for meetings, classes, interviews and ideas you cannot type fast enough.</p>
+<div class="wave" aria-hidden="true"><i style="height:18px;animation-delay:0.00s"></i><i style="height:55px;animation-delay:0.07s"></i><i style="height:22px;animation-delay:0.14s"></i><i style="height:59px;animation-delay:0.21s"></i><i style="height:26px;animation-delay:0.28s"></i><i style="height:63px;animation-delay:0.35s"></i><i style="height:30px;animation-delay:0.42s"></i><i style="height:67px;animation-delay:0.49s"></i><i style="height:34px;animation-delay:0.56s"></i><i style="height:71px;animation-delay:0.63s"></i><i style="height:38px;animation-delay:0.70s"></i><i style="height:75px;animation-delay:0.77s"></i><i style="height:42px;animation-delay:0.84s"></i><i style="height:79px;animation-delay:0.91s"></i><i style="height:46px;animation-delay:0.98s"></i><i style="height:83px;animation-delay:1.05s"></i><i style="height:50px;animation-delay:1.12s"></i><i style="height:87px;animation-delay:1.19s"></i><i style="height:54px;animation-delay:1.26s"></i><i style="height:21px;animation-delay:1.33s"></i><i style="height:58px;animation-delay:1.40s"></i><i style="height:25px;animation-delay:1.47s"></i><i style="height:62px;animation-delay:1.54s"></i><i style="height:29px;animation-delay:1.61s"></i><i style="height:66px;animation-delay:1.68s"></i><i style="height:33px;animation-delay:1.75s"></i><i style="height:70px;animation-delay:1.82s"></i><i style="height:37px;animation-delay:1.89s"></i><i style="height:74px;animation-delay:1.96s"></i><i style="height:41px;animation-delay:2.03s"></i><i style="height:78px;animation-delay:2.10s"></i><i style="height:45px;animation-delay:2.17s"></i><i style="height:82px;animation-delay:2.24s"></i><i style="height:49px;animation-delay:2.31s"></i><i style="height:86px;animation-delay:2.38s"></i><i style="height:53px;animation-delay:2.45s"></i><i style="height:20px;animation-delay:2.52s"></i><i style="height:57px;animation-delay:2.59s"></i><i style="height:24px;animation-delay:2.66s"></i><i style="height:61px;animation-delay:2.73s"></i><i style="height:28px;animation-delay:2.80s"></i><i style="height:65px;animation-delay:2.87s"></i></div>
+<div class="transcript-demo"><span>السلام علیکم</span><span>kal meeting 10 baje hai</span><span>send the invoice today</span><span>یہ نوٹ محفوظ کر لو</span></div>
+<a class="cta" href="#app">Start recording ↓</a>
+<div class="grid">
+<div class="card"><b>The problem</b><p>Good ideas are spoken, then lost. Typing Urdu is slow, cloud transcription costs money and sends private audio away.</p></div>
+<div class="card"><b>How it works</b><p>Record or drop a file. TinyASR WebAssembly transcribes on your device, then you save, search, copy or export notes.</p></div>
+<div class="card"><b>Why offline matters</b><p>First visit downloads a ~32 MB language pack. After that, transcription works without sending your voice to a server.</p></div>
+</div>
+</section>
+<div id="app"></div>
   <h1>SunoNote</h1>
   <div class="sub">Offline Urdu &amp; English voice notes. Telegram TinyASR runs in your browser (WebAssembly) — no audio leaves your device, no API cost. First use downloads a ~32 MB language pack, then it works offline. <a href="https://github.com/dkaraush/tinyasr">TinyASR</a> · <a href="https://huggingface.co/TelegramMessenger/TinyASR">Model</a></div>
   <div class="bar">
